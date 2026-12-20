@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAILWING — The Dawn Post Run</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 13h26l-3 5H6z' fill='%23c8402e'/%3E%3Cpath d='M8 21h16l-2 4H10z' fill='%23a83226'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffd76a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="paused">Paused — press P to fly on</div>
+  <button id="btn-pause" title="Pause (P)">II</button>
+  <button id="btn-sound" title="Sound on/off">♪</button>
+
+  <section id="screen-start" class="screen">
+    <h1>MAILWING</h1>
+    <p class="tagline">The Dawn Post Run — thirty villages are waiting on the mail.</p>
+    <p class="brief">Fly the crimson mail biplane through the delivery rings over
+    Dawn Valley, along the Coastal Cliffs and through the Storm Pass. Throttle,
+    pitch and bank are all in your hands: gusts shove you sideways, bird flocks
+    cross the valley, fuel burns faster the harder you push, and every ring you
+    thread without a miss raises your streak multiplier. Land at Mailwing Field
+    between legs to refit — a bigger tank, a stronger airframe, or a tuned prop —
+    then bring her home and grease the final landing.</p>
+    <div class="row">
+      <button id="btn-start" class="primary">Take off</button>
+      <button id="btn-howto">How to fly</button>
+    </div>
+    <p class="keys">W/S throttle · ← → bank · ↑ ↓ pitch · B brake · P pause · or hold the mouse and steer</p>
+    <p id="best-score" class="best"></p>
+  </section>
+
+  <section id="screen-howto" class="screen">
+    <h2>How to fly</h2>
+    <ul class="howto">
+      <li><b>Deliver the mail:</b> thread each golden ring over its village. Dead centre pays more, and every clean delivery in a row raises your streak multiplier up to ×3.00. A miss resets it.</li>
+      <li><b>Fly the aeroplane:</b> W/S works the throttle, arrows bank and pitch. Climbing bleeds speed; dive to buy it back. Below about 45 kt she stalls and the nose drops — ease forward and add power.</li>
+      <li><b>Read the instruments:</b> airspeed, artificial horizon, altimeter with height above ground, vertical speed, compass, throttle, fuel and hull are all live on the panel. The wind readout tells you which way the valley is pushing.</li>
+      <li><b>Mind the sky:</b> gust fronts shove you off the line (watch the GUST warning), bird flocks cost hull and your streak, and the hills are exactly as hard as they look.</li>
+      <li><b>Fuel is a decision:</b> full throttle burns nearly three times idle. Snag a supply balloon for +28 fuel when the gauge runs low — the detour costs time, the alternative costs the engine.</li>
+      <li><b>Land between legs:</b> after the last ring, line up on Mailwing Field, slow below 85 kt, sink gently and touch down on the strip. A greased landing pays 800; arriving fast and steep ends the run.</li>
+      <li><b>Refit and press on:</b> each landing offers one upgrade — long-range tank, reinforced airframe or tuned propeller. Three legs, thirty villages, one dawn.</li>
+    </ul>
+    <p class="keys">Controls: W/S throttle · ←/→ or A/D bank · ↑/↓ pitch · B brake · P or Esc pause · hold mouse to steer · touch pads on phones.</p>
+    <button id="btn-back" class="primary">Back</button>
+  </section>
+
+  <section id="screen-upgrade" class="screen">
+    <h2 id="upgrade-title">Down safe at Mailwing Field</h2>
+    <p id="upgrade-sub" class="brief"></p>
+    <div id="offers"></div>
+  </section>
+
+  <section id="screen-over" class="screen">
+    <h2>The mail goes down</h2>
+    <p id="over-text" class="brief"></p>
+    <button id="btn-again" class="primary">Fly the dawn run again</button>
+  </section>
+
+  <section id="screen-win" class="screen">
+    <h2>Home before breakfast</h2>
+    <p id="win-text" class="brief"></p>
+    <div class="row">
+      <button id="btn-again2" class="primary">Fly it again</button>
+    </div>
+  </section>
+
+  <div id="touch-controls">
+    <div class="touch-cluster">
+      <button data-hold="bankL">◀</button>
+      <button data-hold="bankR">▶</button>
+    </div>
+    <div class="touch-cluster">
+      <button data-hold="pitchD">▼</button>
+      <button data-hold="pitchU">▲</button>
+      <button data-hold="thrD">THR−</button>
+      <button data-hold="thrU">THR+</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
